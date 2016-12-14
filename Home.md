@@ -84,8 +84,8 @@ IPA works by injecting itself (`IllusionInjector.dll`) into the `UnityEngine.dll
 
 This is where things get interesting. At the **very least** you need two classes:
 
-1. Plugin class that wires everything up and acts as the entry point
-2. A context class that lets you configure *how* VRGIN should do things
+- Plugin class that wires everything up and acts as the entry point
+- A context class that lets you configure *how* VRGIN should do things
 
 Additionally, you can create **Actor** classes that let you do stuff with the figures in the game, **Modes** (design your own modes or optimize existing ones), **Tools**, **Interpreter**, **Settings**, etc. 
 
