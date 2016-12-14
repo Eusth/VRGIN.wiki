@@ -36,7 +36,7 @@ VRGIN is now installed and your project should compile. However, we'll do a fina
 2. Click on the current configuration of your project (probably **Debug**) and choose `<New...>`
 3. Name it **Install** and copy settings from **Release**
 4. Accept by pressing **OK** and close the configuration manager.
-5. Close your project (right click on your project -> `Unload Project`)
+5. Close your project (right click on your project -> `Unload Project`) and save any unsaved changes
 6. Open your project file in edit mode (right click on your project -> `Edit ____.csproj`)
 7. Scroll all the way down and copy & paste the following code above the `</Project>` closing tag:
 	
@@ -60,7 +60,7 @@ VRGIN is now installed and your project should compile. However, we'll do a fina
     <Copy SourceFiles="@(DataFiles)" DestinationFolder="$(DataDir)%(RecursiveDir)" />
   </Target>
   ```
-8. Replace `{INSTALLDIR}` with the install directory of your target game (where the executable is located)
+8. Replace `{INSTALLDIR}` with the install directory of your target game (where the executable is located) **with a trailing backslash!**
 9. Save and close the file
 10. Right click on your project -> `Reload Project`
 
