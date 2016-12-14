@@ -45,8 +45,8 @@ VRGIN is now installed and your project should compile. However, we'll do a fina
     <Message Text="Installing mod..." Importance="normal" />
     <PropertyGroup>
       <InstallDir>{INSTALLDIR}</InstallDir>
+      <DataDir>$(InstallDir){GAMENAME}_Data\</DataDir>
       <PluginDir>$(InstallDir)Plugins\</PluginDir>
-      <DataDir>$(InstallDir)AGH_Data\</DataDir>
     </PropertyGroup>
     <ItemGroup>
       <PluginFiles Include="$(OutputPath)*.dll" />
@@ -60,7 +60,7 @@ VRGIN is now installed and your project should compile. However, we'll do a fina
     <Copy SourceFiles="@(DataFiles)" DestinationFolder="$(DataDir)%(RecursiveDir)" />
   </Target>
   ```
-8. Replace `{INSTALLDIR}` with the install directory of your target game (where the executable is located) **with a trailing backslash!**
+8. Replace `{INSTALLDIR}` with the install directory of your target game (where the executable is located) **with a trailing backslash** and `{GAMENAME}` with the name used in the exe and the data directory.
 9. Save and close the file
 10. Right click on your project -> `Reload Project`
 
@@ -82,12 +82,13 @@ IPA works by injecting itself (`IllusionInjector.dll`) into the `UnityEngine.dll
 
 ## 3. Implementing VR
 
-This is where things get interesting. At the **very least** you need two classes:
+This is where things get interesting. At the **very least** you need three classes:
 
 - Plugin class that wires everything up and acts as the entry point
 - A context class that lets you configure *how* VRGIN should do things
+- An interpreter class that provides information *what* is happening in the game at a give time
 
-Additionally, you can create **Actor** classes that let you do stuff with the figures in the game, **Modes** (design your own modes or optimize existing ones), **Tools**, **Interpreter**, **Settings**, etc. 
+Additionally, you can create **Actor** classes that let you do stuff with the figures in the game, **Modes** (design your own modes or optimize existing ones), **Tools**, **Settings**, etc. 
 
 1. Create a new class and name it whatever you like (e.g. **MyVRContext.cs**)
 2. Add the following code and adjust the namespace and the class name:
@@ -228,7 +229,34 @@ namespace MyVRNamespace
 
 You might have to adjust the properties for your project. [Refer to the source](https://github.com/Eusth/VRGIN/blob/master/VRGIN/Core/IVRManagerContext.cs) for explanations and take a look at sample implementation ([Honey Select](https://github.com/Eusth/HoneySelectVR/blob/master/HoneySelectVR/HoneyContext.cs), [Play Club](https://github.com/Eusth/PlayClubVR/blob/master/PlayClubVR/PlayClubContext.cs)).
 
-Now that your context class is created, we'll have to create the actual plugin.
+Now that your context class is created, we'll have to create a simple interpreter class.
+
+1. Create a new class and name it whatever you like (e.g. **MyVRInterpreter.cs**)
+2. Add the following code and adjust the namespace and the class name:
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using VRGIN.Core;
+
+namespace MyVRProject
+{
+    class MyVRInterpreter : GameInterpreter
+    {
+        public override IEnumerable<IActor> Actors
+        {
+            get
+            {
+                yield break;
+            }
+        }
+    }
+}
+```
+
+Now all that's missing is the actual plugin class.
 
 1. Create a new class and name it whatever you like (e.g. **MyVRPlugin.cs**)
 2. Add the following code and adjust the namespace and the class name:
@@ -264,8 +292,9 @@ namespace MyVRNamespace
             if (Environment.CommandLine.Contains("--vr"))
             {
                 var context = new MyVRContext();
-                VRManager.Create<GameInterpreter>(context);
-                VR.Manager.SetMode<StandingMode>();
+                VRManager.Create<MyVRInterpreter>(context);
+                VR.Manager.SetMode<SeatedMode>();
+                //VR.Manager.SetMode<StandingMode>();
             }
         }
 
