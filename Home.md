@@ -105,7 +105,7 @@ namespace MyVRNamespace
     {
         DefaultMaterialPalette _Materials;
         VRSettings _Settings;
-        public AGHContext()
+        public MyVRContext()
         {
             _Materials = new DefaultMaterialPalette();
             _Settings = VRSettings.Load<VRSettings>("vr_settings.xml");
