@@ -241,7 +241,7 @@ using System.Linq;
 using System.Text;
 using VRGIN.Core;
 
-namespace MyVRProject
+namespace MyVRNamespace
 {
     class MyVRInterpreter : GameInterpreter
     {
