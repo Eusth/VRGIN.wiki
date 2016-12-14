@@ -74,7 +74,7 @@ Now, you'll need a way to inject your code into the game. VRGIN does not come wi
 
 IPA works by injecting itself (`IllusionInjector.dll`) into the `UnityEngine.dll` of your game. The injector will then load all plugins found in a **Plugins** folder that implement the interface defined in `IllusionPlugin.dll`.
 
-1. Extract the contents of the IPA archive into the install directory of your target game
+1. Extract the contents of the IPA archive (https://github.com/Eusth/IPA/releases) into the install directory of your target game
 2. Drag & drop the game exe on IPA.exe
 3. Rename the newly generated **[GAME]_Patched.exe** to **[GAME]VR.exe**
 4. Create a new **Libs** directory under your solution and extract `IllusionPlugin.dll` into it (optionally, also extract `IllusionPlugin.xml` for documentation)
