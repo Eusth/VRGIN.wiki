@@ -317,3 +317,5 @@ Et voilà, you're done. Build the project with the **Install** configuration and
 ## Common pitfalls
 
 It's possible that the game doesn't come with all libraries that are required. Particularly, this could be the case for `System.Xml.dll` and `System.Xml.Linq.dll`. In such cases, simply add the corresponding version of said DLL to the Managed folder in the Data folder of the game. You can usually get the DLLs from a Unity installation.
+
+In general, when things don't work, take a look at the `vr.log` or start the game with the `--verbose` flag.
