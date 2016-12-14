@@ -311,4 +311,9 @@ namespace MyVRNamespace
 }
 ```
 
-Et voilà, you're done. Build the project with the **Install** configuration, rename the IPA executable to match the name of your game executable with "VR" appended, and run the game.
+Et voilà, you're done. Build the project with the **Install** configuration and run the game with your VR exe.
+
+
+## Common pitfalls
+
+It's possible that the game doesn't come with all libraries that are required. Particularly, this could be the case for `System.Xml.dll` and `System.Xml.Linq.dll`. In such cases, simply add the corresponding version of said DLL to the Managed folder in the Data folder of the game. You can usually get the DLLs from a Unity installation.
