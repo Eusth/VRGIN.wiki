@@ -77,7 +77,7 @@ IPA works by injecting itself (`IllusionInjector.dll`) into the `UnityEngine.dll
 1. Extract the contents of the IPA archive into the install directory of your target game
 2. Drag & drop the game exe on IPA.exe
 3. Rename the newly generated **[GAME]_Patched.exe** to **[GAME]VR.exe**
-4. Create a new **Libs** directory under your solution and extract `IllusionPlugin.dll` into it
+4. Create a new **Libs** directory under your solution and extract `IllusionPlugin.dll` into it (optionally, also extract `IllusionPlugin.xml` for documentation)
 5. Switch to your project and add `IllusionPlugin.dll` as a reference
 
 ## 3. Implementing VR
