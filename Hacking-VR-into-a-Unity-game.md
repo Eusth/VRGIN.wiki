@@ -1,5 +1,3 @@
-# Hacking VR into a Unity game
-
 ## Requirements
 
 - Visual Studio Community 2015 (or whatever version you prefer)
