@@ -1,9 +1,9 @@
 ## Requirements
 
 - Visual Studio Community 2015 (or whatever version you prefer)
-- Git (more precisely, the `git` command)
 - A Unity-based game (duh)
 - Some basic C# skills
+- **Optional**: Git (more precisely, the `git` command)
 
 ## 1. Setting up the project
 
@@ -18,8 +18,12 @@ First of all, let's create the base we'll be working on.
 Now that we have the project, we're going to install VRGIN.
 
 1. Go to the directory of your **solution** (right click on solution -> `Open Folder in File Explorer`)
-2. Open a command window in this folder (<kbd>Shift</kbd> + <kbd>RMB</kbd>, <kbd>w</kbd>, <kbd>Return</kbd>)
-3. Execute `git clone https://github.com/Eusth/VRGIN.git`
+2. If you have Git:
+    1. Open a command window in this folder (<kbd>Shift</kbd> + <kbd>RMB</kbd>, <kbd>w</kbd>, <kbd>Return</kbd>)
+    2. Execute `git clone https://github.com/Eusth/VRGIN.git`
+3. If you don't have Git:
+    1. Download VRGIN (https://github.com/Eusth/VRGIN/archive/master.zip)
+    2. Extract it into the solution folder
 4. Switch back to Visual Studio and add the project by right-clicking on your solution and choosing `Add` -> `Existing Project...`
 5. In the file picker, change into the folder you cloned earlier and choose either VRGIN.csproj or VRGIN.U46.csproj (use the latter for Unity 4 projects)
 6. Reference the VRGIN project in your own project
