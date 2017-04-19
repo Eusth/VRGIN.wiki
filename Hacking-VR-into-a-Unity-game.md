@@ -1,9 +1,11 @@
 ## Requirements
 
 - Visual Studio Community 2015 (or whatever version you prefer)
-- A Unity-based game (duh)
+- A Unity-based game (4.6+)
 - Some basic C# skills
 - **Optional**: Git (more precisely, the `git` command)
+
+**Note: because of changes to the code and new Unity versions, this will probably not work out of the box. I will probably release a generic project file that can be downloaded and should more or less work with Unity 5.x projects.**
 
 ## 1. Setting up the project
 
