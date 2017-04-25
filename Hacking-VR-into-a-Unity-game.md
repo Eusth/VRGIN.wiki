@@ -1,3 +1,11 @@
+---
+
+# **CAUTION**
+Not everything on this page holds true anymore. You may want to start by simply [checking out the template project](https://github.com/Eusth/VRGIN.Template), which does the same as the guide below would tell you and more.
+
+---
+
+
 ## Requirements
 
 - Visual Studio Community 2015 (or whatever version you prefer)
